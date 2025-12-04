@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Save and Load Notes</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      font-size: 16px;
+      padding: 10px;
+      margin-bottom: 15px;
+      resize: none;
+    }
+
+    button {
+      padding: 10px 16px;
+      margin-right: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>User Notes App</h1>
+
+  <!-- Textarea for writing notes -->
+  <textarea id="noteArea" placeholder="Write your notes here..."></textarea>
+
+  <!-- Buttons -->
+  <button id="saveBtn">Save Notes</button>
+  <button id="loadBtn">Load Notes</button>
+  <button id="clearBtn">Clear Notes</button>
+
+  <script>
+    const noteArea = document.getElementById("noteArea");
+    const saveBtn = document.getElementById("saveBtn");
+    const loadBtn = document.getElementById("loadBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    // 🟢 Load saved notes on page load
+    window.onload = function() {
+      const savedNotes = localStorage.getItem("userNotes");
+
+      // If notes exist in localStorage, display them
+      if (savedNotes) {
+        noteArea.value = savedNotes;
+      }
+    };
+
+    // 🟡 Save Notes Button
+    saveBtn.addEventListener("click", function() {
+      const text = noteArea.value.trim();
+
+      // Do not save empty notes
+      if (text === "") {
+        alert("Cannot save empty notes!");
+        return;
+      }
+
+      // Save note into localStorage
+      localStorage.setItem("userNotes", text);
+      alert("Notes saved successfully!");
+    });
+
+    // 🔵 Load Notes Button
+    loadBtn.addEventListener("click", function() {
+      const savedNotes = localStorage.getItem("userNotes");
+
+      if (savedNotes) {
+        noteArea.value = savedNotes;
+      } else {
+        alert("No saved notes found!");
+      }
+    });
+
+    // 🔴 Clear Notes Button
+    clearBtn.addEventListener("click", function() {
+      localStorage.removeItem("userNotes");
+      noteArea.value = "";
+      alert("Notes cleared!");
+    });
+  </script>
+
+</body>
+</html>
